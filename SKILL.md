@@ -55,7 +55,20 @@ Collect from the user:
 2. **Focus on major topics**: Industry trends, major releases, competing approaches, community backlash
 3. **Collect sources**: Save URLs and key facts for citation
 
-### Step 6: Research Guest Background (Optional)
+### Step 6: Search Past Podlodka Episodes
+
+Search for references to today's topic in past Podlodka episodes (up to 3 relevant episodes):
+
+1. **Identify keywords**: Topic name and related terms (e.g., for "Rust": rust, ownership, borrow checker)
+2. **Search transcripts**: Run `python3 scripts/search_past_episodes.py "<topic>" past_episodes.json --keywords="keyword1,keyword2"`
+3. **Review top matches**: Identify episodes where topic was:
+   - Meaningfully discussed (e.g., discussing LISP when talking about Emacs)
+   - Mentioned as competing technology (e.g., Swift when discussing Kotlin)
+   - Referenced in context that adds value
+
+**Note**: Include these in TLDR for hosts and reference in relevant questions
+
+### Step 7: Research Guest Background (Optional)
 
 1. **Search for guest's work**: GitHub, blog posts, conference talks, social media (Twitter, LinkedIn), past interviews
 2. **Identify expertise areas**: Note specific projects, technologies, domains with deep knowledge
@@ -63,35 +76,38 @@ Collect from the user:
 
 **Important**: Don't tailor questions too narrowly. Use background to suggest 2-3 personalized angles, but keep most questions broadly applicable.
 
-### Step 7: Generate Question Categories
+### Step 8: Generate Question Categories
 
 1. **Section themes**: Create 3-5 logical groupings (e.g., "The Safety Wars", "Technical Deep-Dive", "Industry Impact", "The Great Debate", "Future Outlook")
 2. **Distribute questions**: 5-10 per section, 15-30 total
 3. **Balance types**: Technical depth, controversial/polarizing, industry trends, comparisons, newcomer-friendly
 
-### Step 8: Write Questions in Target Format
+### Step 9: Write Questions in Target Format
 
 For each question:
 
 1. **Clear title**: Make topic clear (e.g., "Влияние OCaml на другие языки", "Как устроена работа над языком")
 2. **Detailed question text**: Include context (only if necessary), specific facts/dates/events, why it matters, controversial angles
 3. **Sources**: List URLs (proposals, RFCs, Reddit, GitHub, articles) in markdown: `[Link text](URL)`
-4. **"Why it's [X]" explanation**: One line (e.g., "Why it's polarising", "Why it's important", "Why it's practical")
-5. **Personalization notes** (for 3-5 questions): Add `*[Light [Guest Name] tie-in]*` with connection to guest's background (keep subtle)
+4. **Past episode references** (when relevant): For 2-3 questions where it adds value, mention relevant past episodes (e.g., "We discussed this briefly in episode X about Y")
+5. **"Why it's [X]" explanation**: One line (e.g., "Why it's polarising", "Why it's important", "Why it's practical")
+6. **Personalization notes** (for 3-5 questions): Add `*[Light [Guest Name] tie-in]*` with connection to guest's background (keep subtle)
 
-### Step 9: Create Episode Plan
+### Step 10: Create Episode Plan
 
 Write high-level outline: 5-8 main topics with 1-2 key questions each, showing narrative arc (keep to 1-2 pages)
 
-### Step 10: Compile Guest Bio (If Available)
+### Step 11: Compile Guest Bio (If Available)
 
 If guest researched: Write 1-2 paragraphs on background, list 3-5 notable projects, include 2-3 interesting details, note unique perspectives
 
-### Step 11: Compile TLDR for Hosts
+### Step 12: Compile TLDR for Hosts
 
 Write 2-3 paragraphs covering: what makes topic important/interesting, real-world usage, recent developments, community top-of-mind topics
 
-### Step 12: Generate Final Output
+**Include past episode references**: Mention up to 3 relevant past episodes where today's topic was discussed or referenced (e.g., "We touched on this in episode X about Y")
+
+### Step 13: Generate Final Output
 
 Create single markdown file in Russian with structure: Title → Про тему (TLDR) → План эпизода (5-8 themes) → Question sections → Информация о госте (if available)
 
@@ -125,4 +141,5 @@ See [assets/output_template.md](assets/output_template.md) for detailed format
 For detailed examples, question writing formulas, and best practices:
 - **[references/question_examples.md](references/question_examples.md)** - Comprehensive examples of well-crafted questions, writing formulas, personalization guidelines, and Russian translation tips
 - **[references/plan_examples.md](references/plan_examples.md)** - Comprehensive examples of well-crafted interview structure and narrative
+- **[references/past_episode_examples.md](references/past_episode_examples.md)** - Guidelines for referencing past Podlodka episodes, search strategies, and integration examples
 - **[assets/output_template.md](assets/output_template.md)** - Template showing expected structure and format of final Russian-language output
