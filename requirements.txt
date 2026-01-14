@@ -1,0 +1,10 @@
+# Python dependencies for podlodka-interview-script
+
+# YouTube comment downloading
+youtube-comment-downloader>=0.1.0
+
+# HTTP requests for Reddit scraping
+requests>=2.31.0
+
+# Optional: Beautiful Soup for HTML parsing (if needed)
+# beautifulsoup4>=4.12.0
