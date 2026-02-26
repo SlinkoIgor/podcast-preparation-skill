@@ -38,7 +38,7 @@ def search_reddit_posts(topic: str, subreddit: str, months_back: int = 12) -> Li
     }
 
     headers = {
-        'User-Agent': 'Mozilla/5.0 (compatible; PodlodkaBot/1.0)'
+        'User-Agent': 'Mozilla/5.0 (compatible; PodcastBot/1.0)'
     }
 
     try:
@@ -90,7 +90,7 @@ def get_hot_posts_from_subreddit(subreddit: str, months_back: int = 12) -> List[
     }
 
     headers = {
-        'User-Agent': 'Mozilla/5.0 (compatible; PodlodkaBot/1.0)'
+        'User-Agent': 'Mozilla/5.0 (compatible; PodcastBot/1.0)'
     }
 
     try:

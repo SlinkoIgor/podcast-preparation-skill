@@ -1,6 +1,6 @@
-# Podlodka Interview Script Generator
+# Podcast Interview Script Generator
 
-A Claude Code skill that generates comprehensive, well-researched interview question sets for Podlodka Podcast episodes. This skill helps podcast hosts prepare technical interviews by analyzing community discussions, recent trends, and guest backgrounds to produce structured Russian-language interview scripts with 30+ themed questions.
+A Claude Code skill that generates comprehensive, well-researched interview question sets for podcast episodes. This skill helps podcast hosts prepare technical interviews by analyzing community discussions, recent trends, and guest backgrounds to produce structured Russian-language interview scripts with 30+ themed questions.
 
 ## What It Does
 
@@ -8,11 +8,11 @@ Given a topic (e.g., "Rust", "Kubernetes", "AI Safety"), optional guest informat
 
 - **Researches community discussions** from YouTube and Reddit to identify trending questions and debates
 - **Analyzes recent announcements** and industry developments (last 12 months)
-- **Searches past Podlodka episodes** for relevant references
+- **Searches past episodes** for relevant references
 - **Generates 30-40 themed questions** organized in logical sections
 - **Creates episode plans** with narrative arcs
 - **Compiles TLDRs** for hosts highlighting key talking points
-- **Produces Russian-language output** following Podlodka's format and style
+- **Produces bilingual output** (Russian and English) following the podcast's format and style
 
 ## Installation
 
@@ -21,26 +21,37 @@ Given a topic (e.g., "Rust", "Kubernetes", "AI Safety"), optional guest informat
 Copy this skill directory to your Claude Code skills folder:
 
 ```bash
-cp -r podlodka-interview-script ~/.claude/skills/
+cp -r podcast-interview-script ~/.claude/skills/
 ```
 
 Or clone from repository:
 
 ```bash
 cd ~/.claude/skills/
-git clone <repository-url> podlodka-interview-script
+git clone <repository-url> podcast-interview-script
 ```
 
 ### 2. Install Python Dependencies
 
+Create a virtual environment to isolate dependencies:
+
 ```bash
-cd ~/.claude/skills/podlodka-interview-script
-pip3 install -r requirements.txt
+cd ~/.claude/skills/podcast-interview-script
+
+# Create virtual environment
+python3 -m venv venv
+
+# Activate and install dependencies
+source venv/bin/activate
+pip install -r requirements.txt
+deactivate
 ```
 
 Required dependencies:
 - `youtube-comment-downloader` - For downloading YouTube comments
 - `requests` - For Reddit API scraping
+
+The scripts are configured to use the virtual environment automatically via their shebang lines.
 
 ## Usage
 
@@ -49,19 +60,19 @@ Required dependencies:
 In Claude Code, simply mention:
 
 ```
-Generate Podlodka interview script for [topic]
+Generate podcast interview script for [topic]
 ```
 
 Or explicitly:
 
 ```
-/podlodka-interview-script
+/podcast-interview-script
 ```
 
 ### Example Workflow
 
 ```
-User: Generate Podlodka interview script for Rust programming language
+User: Generate podcast interview script for Rust programming language
 ```
 
 The skill will guide you through:
@@ -70,7 +81,7 @@ The skill will guide you through:
 3. Researching Reddit discussions
 4. Analyzing collected data
 5. Researching recent announcements
-6. Searching past Podlodka episodes
+6. Searching past episodes
 7. Generating questions and final output
 
 ### Optional: Guest Research
@@ -84,7 +95,7 @@ For personalized questions, provide guest information:
 ## Project Structure
 
 ```
-podlodka-interview-script/
+podcast-interview-script/
 ├── skill.md                        # Main skill definition
 ├── README.md                       # This file
 ├── requirements.txt                # Python dependencies

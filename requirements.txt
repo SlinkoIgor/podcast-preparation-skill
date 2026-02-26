@@ -1,4 +1,4 @@
-# Python dependencies for podlodka-interview-script
+# Python dependencies
 
 # YouTube comment downloading
 youtube-comment-downloader>=0.1.0

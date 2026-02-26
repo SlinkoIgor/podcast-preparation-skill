@@ -1,117 +1,138 @@
 ---
-name: podlodka-interview-script
+name: podcast-interview-script
 description: >
-  Generate comprehensive interview question sets for Podlodka Podcast episodes.
-  Use when user mentions "Podlodka Podcast", "подкаст Подлодка", or requests podcast
-  interview preparation/script generation. Given a topic, guest information, and optional
-  direction, researches community discussions (YouTube, Reddit), analyzes recent trends,
-  and produces a structured Russian-language document with 30+ themed questions. Covers
-  technical interviews on programming languages, frameworks, AI, or IT topics. NOT for:
+  Generate comprehensive interview question sets for podcast episodes.
+  Use when user requests podcast interview preparation or script generation.
+  Accepts either a minimal prompt (topic + guest) or a rich brief with URLs,
+  guest suggestions, host notes, and a proposed episode structure.
+  Researches community discussions (YouTube, Reddit), analyzes recent trends, and produces
+  a structured Russian-language document with 30+ themed questions. Covers technical
+  interviews on programming languages, frameworks, AI, or IT topics. NOT for:
   general Q&A generation, non-technical interviews, or other podcast formats.
 ---
 
-# Podlodka Interview Script Generator
+# Interview Script Generator
 
-Generate well-researched interview questions for Podlodka Podcast episodes helping to unpack complex topics from the basics to advanced nitty-gritty details, and by raising topics from community discussions, trending topics, and recent developments.
+Generate well-researched interview questions for podcast episodes. Accepts two input modes:
 
-## Workflow
+- **Minimal**: just a topic and optional guest name — the skill figures out the rest
+- **Rich brief**: a free-form block of text with URLs, guest suggestions, host commentary, and a proposed episode structure
 
-Follow these steps sequentially to generate a comprehensive interview script:
+## Step 1: Parse the Input
 
-### Step 1: Gather Basic Information
+Extract and record:
 
-Collect from the user:
-- **Topic**: The main subject for the episode (e.g., "C++", "Rust", "Kubernetes", "AI Safety")
-- **Direction** (optional): Specific angles or themes to explore within the topic
-- **Guest name and info** (optional): Guest's name, background, expertise, social media profiles
+- **Topic** — main subject of the episode
+- **Guest** — name, title, employer (if provided)
+- **Provided URLs** — any links the user included (guest's blog, Twitter, Google Scholar, company blog, product pages, talk descriptions, etc.)
+- **Guest suggestions** — topics or angles the guest wants to cover (look for bullet lists or quoted blocks from the guest)
+- **Host notes** — host's own commentary, what excites them, what they want to expand on, their takes
+- **Proposed episode structure** — if the user outlined a rough plan or running order, record it as a draft to validate and refine later
 
-### Step 2: Research YouTube Discussions
+If any critical piece is missing and ambiguous, ask once. If the minimal input is clear enough, proceed without asking.
 
-1. **Search for videos**: Find top 5-10 YouTube videos from last 12 months (conference talks, technical deep-dives, debates, podcasts, releases)
-2. **Create video URLs file**: Save URLs to text file (one per line)
-3. **Download comments**: Run `python3 scripts/download_youtube_comments.py "<topic>" video_urls.txt youtube_comments.json`
-4. **Review top comments**: Identify common questions, controversial opinions, technical concerns, feature requests
+### Signals to look for in a rich brief
 
-**Note**: Install `youtube-comment-downloader` if needed: `pip3 install youtube-comment-downloader`
+| Signal | What it means |
+|--------|---------------|
+| Guest's own bullet list of topics | High-priority angles — must appear as questions |
+| Host commentary starting with "я бы...", "мне интересно...", "это топ" | Host wants this expanded — give it more depth and more questions |
+| Links to blog, Twitter, Google Scholar, talks | Use in Step 2 as primary sources for guest research |
+| Proposed episode structure / "мой итог" block | Use as the skeleton for the episode plan in Step 10 |
+| Upcoming release mentioned | Write questions as if it's already out |
 
-### Step 3: Research Reddit Discussions
+## Step 2: Research Provided URLs
 
-1. **Identify relevant subreddits**: List 3-7 relevant subreddits (e.g., r/rust, r/cpp, r/kubernetes, r/MachineLearning)
-2. **Create subreddits file**: Save names to text file (one per line, without "r/")
-3. **Scrape Reddit posts**: Run `python3 scripts/scrape_reddit.py "<topic>" subreddits.txt reddit_posts.json --months=12`
-4. **Review top posts**: Identify trending debates, pain points, community priorities, controversial features
+**Do this before YouTube/Reddit.** For every URL the user provided:
 
-**Note**: Uses Reddit's public JSON API, no authentication required.
+1. Fetch and read the content (blog posts, papers, product pages, talk descriptions, Twitter/Telegram profiles)
+2. Extract: key facts, project metrics, technical claims, notable quotes, upcoming announcements
+3. Note any links within those pages worth following (e.g., a paper linked from a blog post)
 
-### Step 4: Analyze Collected Data
+This is the highest-quality source — the guest and host already curated it.
 
-1. **Run analysis script**: `python3 scripts/analyze_data.py youtube_comments.json reddit_posts.json analysis_results.json`
-2. **Review results**: Script extracts top keywords, most asked questions, controversial topics, activity trends
-3. **Identify patterns**: Recurring questions across platforms, high engagement topics, recent discussion spikes, gaps in understanding
+## Steps 3 & 4: Research YouTube and Reddit (run in parallel)
 
-### Step 5: Research Recent Announcements
+Start both simultaneously. Proceed to Step 5 only when both are complete.
 
-1. **Search for announcements**: Find content from last 12 months (product releases, conference talks, research papers, adoption news, controversies)
-2. **Focus on major topics**: Industry trends, major releases, competing approaches, community backlash
-3. **Collect sources**: Save URLs and key facts for citation
+**YouTube (Step 3):**
+1. Search for top 5-10 videos from last 12 months on the topic (conference talks, deep-dives, debates, releases). Prioritize talks by or about the guest if available.
+2. Save URLs to `video_urls.txt` (one per line)
+3. Run: `python3 scripts/download_youtube_comments.py "<topic>" video_urls.txt youtube_comments.json`
+4. Identify: common questions, controversial opinions, technical concerns, feature requests
 
-### Step 6: Search Past Podlodka Episodes
+**Reddit (Step 4):**
+1. Identify 3-7 relevant subreddits
+2. Save names to `subreddits.txt` (one per line, without `r/`)
+3. Run: `python3 scripts/scrape_reddit.py "<topic>" subreddits.txt reddit_posts.json --months=12`
+4. Identify: trending debates, pain points, community priorities
 
-Search for references to today's topic in past Podlodka episodes (up to 3 relevant episodes):
+## Step 5: Analyze Collected Data
 
-1. **Identify keywords**: Topic name and related terms (e.g., for "Rust": rust, ownership, borrow checker)
-2. **Search transcripts**: Run `python3 scripts/search_past_episodes.py "<topic>" past_episodes.json --keywords="keyword1,keyword2"`
-3. **Review top matches**: Identify episodes where topic was:
-   - Meaningfully discussed (e.g., discussing LISP when talking about Emacs)
-   - Mentioned as competing technology (e.g., Swift when discussing Kotlin)
-   - Referenced in context that adds value
+Run: `python3 scripts/analyze_data.py youtube_comments.json reddit_posts.json analysis_results.json`
 
-**Note**: Include these in TLDR for hosts and reference in relevant questions
+Cross-reference findings with the provided URLs from Step 2. Flag topics that appear in both community data and the guest's own suggestions — those are the highest-value questions.
 
-### Step 7: Research Guest Background (Optional)
+## Step 6: Research Recent Announcements
 
-1. **Search for guest's work**: GitHub, blog posts, conference talks, social media (Twitter, LinkedIn), past interviews
-2. **Identify expertise areas**: Note specific projects, technologies, domains with deep knowledge
-3. **Find unique angles**: Look for perspectives or experiences for interesting discussion
+Search for content from last 12 months: product releases, conference talks, research papers, adoption news, controversies. If the user mentioned upcoming releases (treat as already out), include them here with a note.
 
-**Important**: Don't tailor questions too narrowly. Use background to suggest 2-3 personalized angles, but keep most questions broadly applicable.
+## Step 7: Research Guest Background
 
-### Step 8: Generate Question Categories
+**Start with provided links** (from Step 2) rather than searching from scratch.
 
-1. **Section themes**: Create 3-5 logical groupings (e.g., "The Safety Wars", "Technical Deep-Dive", "Industry Impact", "The Great Debate", "Future Outlook")
-2. **Distribute questions**: 5-10 per section, 15-30 total
-3. **Balance types**: Technical depth, controversial/polarizing, industry trends, comparisons, newcomer-friendly
+1. Read guest's blog, Twitter, Google Scholar, GitHub, past talks — all already fetched in Step 2
+2. Identify expertise areas, specific projects, domains with deep knowledge
+3. Look for non-obvious details: career path, pivots, contrarian takes, personal projects
 
-### Step 9: Write Questions in Target Format
+**If the guest has an unusual background** (e.g., career switch, non-traditional path into tech) and the host has flagged interest in it — this deserves a dedicated section, not just a personalization note.
+
+**Important**: Don't tailor questions too narrowly. Use background for 2-3 personalized angles; keep most questions broadly applicable.
+
+## Step 8: Generate Question Categories
+
+**If the user provided a proposed episode structure** — use it as the starting skeleton. Validate it against the research, adjust section names and order to improve narrative flow, but preserve the host's intent.
+
+**If no structure was provided** — create 3-5 logical groupings from scratch.
+
+For each section: 5-10 questions, balancing technical depth, controversial/polarizing angles, industry trends, and newcomer-friendly questions.
+
+## Step 9: Write Questions in Target Format
 
 For each question:
 
-1. **Clear title**: Make topic clear (e.g., "Влияние OCaml на другие языки", "Как устроена работа над языком")
-2. **Detailed question text**: Include context (only if necessary), specific facts/dates/events, why it matters, controversial angles
-3. **Sources**: List URLs (proposals, RFCs, Reddit, GitHub, articles) in markdown: `[Link text](URL)`
-4. **Past episode references** (when relevant): For 2-3 questions where it adds value, mention relevant past episodes (e.g., "We discussed this briefly in episode X about Y")
-5. **"Why it's [X]" explanation**: One line (e.g., "Why it's polarising", "Why it's important", "Why it's practical")
-6. **Personalization notes** (for 3-5 questions): Add `*[Light [Guest Name] tie-in]*` with connection to guest's background (keep subtle)
+1. **Clear title** in Russian (e.g., "Влияние OCaml на другие языки")
+2. **Detailed question text**: context where needed, specific facts/dates/events, controversial angles
+3. **Sources**: URLs in markdown — `[Link text](URL)`. Prioritize links from Step 2 (provided by user) over generic web searches.
+4. **"Why it's [X]" explanation**: one line (e.g., "Why it's polarising", "Why it's important")
+5. **Personalization notes** (3-5 questions): `*[Light [Guest Name] tie-in]*`
 
-### Step 10: Create Episode Plan
+**Guest suggestions → questions**: Every topic the guest flagged must have at least one question. Host commentary marked as "это топ" or "мне очень интересно" → give the topic 2-3 questions and more depth.
 
-Write high-level outline: 5-8 main topics with 1-2 key questions each, showing narrative arc (keep to 1-2 pages)
+## Step 10: Create Episode Plan
 
-### Step 11: Compile Guest Bio (If Available)
+**If the user provided a proposed structure**: refine it — adjust section titles to be more evocative, reorder if the narrative arc is weak, add time estimates. Show what changed and why.
 
-If guest researched: Write 1-2 paragraphs on background, list 3-5 notable projects, include 2-3 interesting details, note unique perspectives
+**If not provided**: write a 5-8 topic outline with 1-2 key questions each, showing narrative arc.
 
-### Step 12: Compile TLDR for Hosts
+## Step 11: Compile Guest Bio
 
-Write 2-3 paragraphs covering: what makes topic important/interesting, real-world usage, recent developments, community top-of-mind topics
+Write 1-2 paragraphs on background, list 3-5 notable projects, include 2-3 interesting details (especially non-obvious ones like career pivots), note unique perspectives.
 
-**Include past episode references**: Mention up to 3 relevant past episodes where today's topic was discussed or referenced (e.g., "We touched on this in episode X about Y")
+## Step 12: Compile TLDR for Hosts
 
-### Step 13: Generate Final Output
+2-3 paragraphs: why topic is important now, real-world usage, recent developments, what the community is most focused on. Include a note on any upcoming releases mentioned in the brief.
 
-Create single markdown file in Russian with structure: Title → Про тему (TLDR) → План эпизода (5-8 themes) → Question sections → Информация о госте (if available)
+## Step 13: Generate Final Output
 
-**Output requirements**: All text in Russian (except URLs and technical terms), formal but engaging tone, 30-40 questions total, cite sources with working links
+Produce two markdown files with identical structure and content, differing only in language:
+
+- `interview_ru.md` — all text in Russian (except URLs and technical terms)
+- `interview_en.md` — all text in English (except URLs and technical terms)
+
+Both files follow the same structure: Title → TLDR → Episode Plan → Question sections → Guest Bio
+
+**Output requirements**: formal but engaging tone, 30-40 questions total, cite sources with working links.
 
 See [assets/output_template.md](assets/output_template.md) for detailed format
 
@@ -139,7 +160,6 @@ See [assets/output_template.md](assets/output_template.md) for detailed format
 ## Additional Resources
 
 For detailed examples, question writing formulas, and best practices:
-- **[references/question_examples.md](references/question_examples.md)** - Comprehensive examples of well-crafted questions, writing formulas, personalization guidelines, and Russian translation tips
+- **[references/question_examples.md](references/question_examples.md)** - Comprehensive examples of well-crafted questions, writing formulas, and personalization guidelines
 - **[references/plan_examples.md](references/plan_examples.md)** - Comprehensive examples of well-crafted interview structure and narrative
-- **[references/past_episode_examples.md](references/past_episode_examples.md)** - Guidelines for referencing past Podlodka episodes, search strategies, and integration examples
-- **[assets/output_template.md](assets/output_template.md)** - Template showing expected structure and format of final Russian-language output
+- **[assets/output_template.md](assets/output_template.md)** - Template showing expected structure and format of the output (used for both language versions)

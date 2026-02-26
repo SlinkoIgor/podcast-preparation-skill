@@ -1,6 +1,6 @@
 # Past Episode Reference Examples
 
-This reference provides guidance on effectively incorporating references to past Podlodka episodes into interview scripts.
+This reference provides guidance on effectively incorporating references to past podcast episodes into interview scripts.
 
 ## When to Reference Past Episodes
 
@@ -58,7 +58,7 @@ For 1-2 questions where the reference adds meaningful context or enables compari
 Rust решает эту же проблему через ownership и borrow checker. В чём принципиальная
 разница подходов, и какой подход эффективнее?
 
-**Источники:** [Rust ownership docs](https://...), [эпизод Подлодки №178](https://github.com/PodlodkaCrew/transcripts/blob/master/178-swift.md)
+**Источники:** [Rust ownership docs](https://...), [эпизод №178](https://...)
 
 **Почему это важно:** Позволяет сравнить два современных подхода к безопасности памяти
 ```
@@ -72,7 +72,7 @@ Rust решает эту же проблему через ownership и borrow ch
 экосистему системного программирования. Какие паттерны из Rust перенимают
 другие языки?
 
-**Источники:** [Статья о влиянии Rust](https://...), [эпизод Подлодки №145](https://github.com/PodlodkaCrew/transcripts/blob/master/145-typescript.md)
+**Источники:** [Статья о влиянии Rust](https://...), [эпизод №145](https://...)
 
 **Почему это важно:** Показывает более широкое влияние технологии на индустрию
 ```
@@ -97,7 +97,7 @@ Integrate naturally into question text:
 
 Always include link in sources:
 ```markdown
-**Источники:** [...other sources...], [эпизод Подлодки №X](https://github.com/PodlodkaCrew/transcripts/blob/master/filename.md)
+**Источники:** [...other sources...], [эпизод №X](https://...)
 ```
 
 ## Search Strategy
